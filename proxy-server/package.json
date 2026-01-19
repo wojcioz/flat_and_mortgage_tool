@@ -1,0 +1,14 @@
+{
+    "name": "mortgage-calc-proxy",
+    "version": "1.0.0",
+    "description": "CORS proxy and API for mortgage calculator",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "better-sqlite3": "^9.2.2",
+        "express": "^4.18.2",
+        "puppeteer": "^21.6.1"
+    }
+}

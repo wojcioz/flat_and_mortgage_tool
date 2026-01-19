@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  mortgage-calculator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    depends_on:
+      - proxy
+    networks:
+      - mortgage-net
+
+  proxy:
+    build:
+      context: ./proxy-server
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    volumes:
+      - listings-data:/app/data
+    networks:
+      - mortgage-net
+
+networks:
+  mortgage-net:
+    driver: bridge
+
+volumes:
+  listings-data:
+    driver: local

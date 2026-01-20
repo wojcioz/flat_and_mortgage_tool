@@ -59,7 +59,8 @@ export async function scrapeListing(url: string): Promise<ScraperResult> {
 
     try {
         // Use our backend proxy to avoid CORS issues
-        const proxyUrl = `/api/proxy?url=${encodeURIComponent(url)}`;
+        const apiBase = import.meta.env.VITE_API_URL?.replace('/api/listings', '') || '';
+        const proxyUrl = `${apiBase}/api/proxy?url=${encodeURIComponent(url)}`;
 
         const response = await fetch(proxyUrl);
 

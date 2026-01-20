@@ -1,8 +1,8 @@
 import type { SavedListing } from '../types/listings';
 import type { ScrapedListingData } from '../scrapers/types';
 
-// API base URL - proxy server handles the API
-const API_BASE = '/api/listings';
+// API base URL - use environment variable or default to same origin
+const API_BASE = import.meta.env.VITE_API_URL || '/api/listings';
 
 // Old localStorage key (for migration)
 const OLD_STORAGE_KEY = 'mortgage_calculator_listings';

@@ -12,9 +12,10 @@ interface ListingCardProps {
     onLocationChange: (id: string, coords: { latitude: number; longitude: number } | undefined) => void;
     onDelete: (id: string) => void;
     onCalculate: (listing: SavedListing) => void;
+    onEditNotes: (listing: SavedListing) => void;
 }
 
-export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRatingChange, onInvestmentCostChange, onLocationChange, onDelete, onCalculate }: ListingCardProps) {
+export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRatingChange, onInvestmentCostChange, onLocationChange, onDelete, onCalculate, onEditNotes }: ListingCardProps) {
     const { data } = listing;
     const [showLocationEditor, setShowLocationEditor] = useState(false);
     const [editLat, setEditLat] = useState<string>('');
@@ -251,14 +252,25 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                     )}
                 </div>
 
-                {/* Notes preview */}
-                {listing.notes && (
-                    <div className="bg-gray-50 rounded-lg p-3 mb-4">
+                {/* Notes section */}
+                <div className="bg-gray-50 rounded-lg p-3 mb-4">
+                    <div className="flex items-center justify-between mb-1">
+                        <span className="text-xs font-medium text-gray-600">📝 Notatki</span>
+                        <button
+                            onClick={() => onEditNotes(listing)}
+                            className="text-xs text-primary-600 hover:text-primary-700"
+                        >
+                            {listing.notes ? 'Edytuj' : 'Dodaj'}
+                        </button>
+                    </div>
+                    {listing.notes ? (
                         <p className="text-sm text-gray-600 line-clamp-2">
                             {listing.notes}
                         </p>
-                    </div>
-                )}
+                    ) : (
+                        <p className="text-xs text-gray-400 italic">Brak notatek</p>
+                    )}
+                </div>
 
                 {/* Source & Date */}
                 <div className="flex items-center justify-between text-xs text-gray-400 mb-4">

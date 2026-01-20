@@ -248,6 +248,7 @@ export function ListingsPage() {
                             onLocationChange={handleLocationChange}
                             onDelete={handleDelete}
                             onCalculate={handleCalculate}
+                            onEditNotes={setEditingNotes}
                         />
                     ))}
                 </div>

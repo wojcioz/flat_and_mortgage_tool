@@ -68,16 +68,16 @@ export function MortgageDetails({ input, calculation }: MortgageDetailsProps) {
             {/* Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {/* Loan Amount */}
-                <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-                    <p className="text-sm text-gray-600">{LABELS.loanAmount}</p>
-                    <p className="text-2xl font-bold text-gray-900 mt-1">
+                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5">
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{LABELS.loanAmount}</p>
+                    <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
                         {formatCurrency(calculation.loanAmount)}
                     </p>
                 </div>
 
                 {/* Loan Period */}
-                <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-                    <p className="text-sm text-gray-600">{LABELS.loanPeriodYears}</p>
+                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5">
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{LABELS.loanPeriodYears}</p>
                     <p className="text-2xl font-bold text-gray-900 mt-1">
                         {hasOverpayments && calculation.actualPeriodMonths !== calculation.loanPeriodMonths ? (
                             <>
@@ -94,20 +94,20 @@ export function MortgageDetails({ input, calculation }: MortgageDetailsProps) {
                 </div>
 
                 {/* Interest Rate */}
-                <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-                    <p className="text-sm text-gray-600">{LABELS.totalInterestRate}</p>
-                    <p className="text-2xl font-bold text-gray-900 mt-1">
+                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5">
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{LABELS.totalInterestRate}</p>
+                    <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
                         {formatPercent(calculation.totalInterestRate)}
                     </p>
                 </div>
 
                 {/* LTV */}
                 <div className={`rounded-xl shadow-sm border p-5 ${calculation.ltv > 80
-                    ? 'bg-amber-50 border-amber-200'
-                    : 'bg-white border-gray-200'
+                    ? 'bg-amber-50 dark:bg-amber-900/30 border-amber-200 dark:border-amber-700'
+                    : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700'
                     }`}>
-                    <p className="text-sm text-gray-600">{LABELS.ltv}</p>
-                    <p className={`text-2xl font-bold mt-1 ${calculation.ltv > 80 ? 'text-amber-600' : 'text-gray-900'
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{LABELS.ltv}</p>
+                    <p className={`text-2xl font-bold mt-1 ${calculation.ltv > 80 ? 'text-amber-600' : 'text-gray-900 dark:text-white'
                         }`}>
                         {formatPercent(calculation.ltv)}
                     </p>
@@ -115,38 +115,38 @@ export function MortgageDetails({ input, calculation }: MortgageDetailsProps) {
             </div>
 
             {/* Monthly Payments */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Rata miesięczna</h3>
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Rata miesięczna</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
-                        <p className="text-sm text-gray-600">{LABELS.firstInstallment}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">{LABELS.firstInstallment}</p>
                         <p className="text-3xl font-bold text-primary-600 mt-1">
                             {formatCurrency(calculation.firstInstallment)}
                         </p>
                     </div>
                     {input.repaymentType === 'linear' && (
                         <div>
-                            <p className="text-sm text-gray-600">{LABELS.lastInstallment}</p>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{LABELS.lastInstallment}</p>
                             <p className="text-3xl font-bold text-green-600 mt-1">
                                 {formatCurrency(calculation.lastInstallment)}
                             </p>
                         </div>
                     )}
                     <div>
-                        <p className="text-sm text-gray-600">{LABELS.averageInstallment}</p>
-                        <p className="text-3xl font-bold text-gray-900 mt-1">
+                        <p className="text-sm text-gray-600 dark:text-gray-400">{LABELS.averageInstallment}</p>
+                        <p className="text-3xl font-bold text-gray-900 dark:text-white mt-1">
                             {formatCurrency(calculation.averageInstallment)}
                         </p>
                     </div>
                 </div>
-                <p className="text-sm text-gray-500 mt-4">
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
                     {input.repaymentType === 'annuity' ? LABELS.annuity : LABELS.linear}
                 </p>
             </div>
 
             {/* Total Costs */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Podsumowanie kosztów</h3>
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Podsumowanie kosztów</h3>
                 <div className="space-y-3">
                     <div className="flex justify-between items-center py-2 border-b border-gray-100">
                         <span className="text-gray-600">{LABELS.totalCapitalPaid}</span>

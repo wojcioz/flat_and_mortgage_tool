@@ -1,11 +1,13 @@
 import type { ScraperPlugin, ScraperResult, ScrapedListingData } from './types';
 import { otodomScraper } from './otodom';
 import { adresowoScraper } from './adresowo';
+import { trojmiastoScraper } from './trojmiasto';
 
 // Registry of all available scraper plugins
 const scraperPlugins: ScraperPlugin[] = [
     otodomScraper,
     adresowoScraper,
+    trojmiastoScraper,
     // Add more plugins here as needed:
     // olxScraper,
     // morizonScraper,

@@ -18,8 +18,7 @@ interface ListingCardProps {
 export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRatingChange, onInvestmentCostChange, onLocationChange, onDelete, onCalculate, onEditNotes }: ListingCardProps) {
     const { data } = listing;
     const [showLocationEditor, setShowLocationEditor] = useState(false);
-    const [editLat, setEditLat] = useState<string>('');
-    const [editLng, setEditLng] = useState<string>('');
+    const [editCoords, setEditCoords] = useState<string>('');
 
     // Get current location (override takes precedence)
     const currentLocation = listing.locationOverride || (data.latitude && data.longitude
@@ -55,30 +54,30 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
     // Yellow: base price/m² >= threshold but negotiated price/m² < threshold
     // Red: negotiated price/m² >= threshold
     const getPriceColor = (): string => {
-        if (!pricePerMeter) return 'text-gray-500';
+        if (!pricePerMeter) return 'text-gray-500 dark:text-gray-400';
         if (pricePerMeter < PRICE_PER_M2_THRESHOLD) return 'text-green-600';
         if (negotiatedPricePerMeter && negotiatedPricePerMeter < PRICE_PER_M2_THRESHOLD) return 'text-yellow-600';
         return 'text-red-600';
     };
 
     const getPriceBgColor = (): string => {
-        if (!pricePerMeter) return 'bg-gray-50';
+        if (!pricePerMeter) return 'bg-gray-50 dark:bg-gray-700';
         if (pricePerMeter < PRICE_PER_M2_THRESHOLD) return 'bg-green-50';
         if (negotiatedPricePerMeter && negotiatedPricePerMeter < PRICE_PER_M2_THRESHOLD) return 'bg-yellow-50';
         return 'bg-red-50';
     };
 
     return (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-md transition-shadow">
             <div className="p-5">
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4 mb-3">
                     <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold text-gray-900 truncate">
+                        <h3 className="font-semibold text-gray-900 dark:text-white truncate">
                             {data.title || 'Mieszkanie'}
                         </h3>
                         {data.address && (
-                            <p className="text-sm text-gray-500 truncate mt-1">
+                            <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-400 truncate mt-1">
                                 📍 {data.address}
                             </p>
                         )}
@@ -105,7 +104,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                             <span className={`text-sm font-medium ${getPriceColor()}`}>
                                 {formatPrice(pricePerMeter)}/m²
                                 {listing.negotiationPercent && listing.negotiationPercent > 0 && negotiatedPricePerMeter && (
-                                    <span className="text-gray-500"> → </span>
+                                    <span className="text-gray-500 dark:text-gray-400"> → </span>
                                 )}
                                 {listing.negotiationPercent && listing.negotiationPercent > 0 && negotiatedPricePerMeter && (
                                     <span className={getPriceColor()}>
@@ -113,7 +112,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                                     </span>
                                 )}
                             </span>
-                            <span className="text-xs text-gray-500 ml-2">
+                            <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
                                 (próg: {formatPrice(PRICE_PER_M2_THRESHOLD)}/m²)
                             </span>
                         </div>
@@ -121,7 +120,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                 </div>
 
                 {/* Details */}
-                <div className="flex flex-wrap gap-3 text-sm text-gray-600 mb-4">
+                <div className="flex flex-wrap gap-3 text-sm text-gray-600 dark:text-gray-400 mb-4">
                     {data.area && (
                         <span className="flex items-center gap-1">
                             <span className="text-gray-400">📐</span>
@@ -149,17 +148,15 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                 </div>
 
                 {/* Location */}
-                <div className="mb-4 p-3 bg-blue-50 rounded-lg">
+                <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-900/30 rounded-lg">
                     <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-medium text-gray-600">📍 Lokalizacja</span>
+                        <span className="text-xs font-medium text-gray-600 dark:text-gray-400">📍 Lokalizacja</span>
                         <button
                             onClick={() => {
                                 if (currentLocation) {
-                                    setEditLat(currentLocation.latitude.toString());
-                                    setEditLng(currentLocation.longitude.toString());
+                                    setEditCoords(`${currentLocation.latitude}, ${currentLocation.longitude}`);
                                 } else {
-                                    setEditLat('');
-                                    setEditLng('');
+                                    setEditCoords('');
                                 }
                                 setShowLocationEditor(!showLocationEditor);
                             }}
@@ -171,7 +168,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
 
                     {currentLocation && !showLocationEditor && (
                         <div className="flex items-center gap-2">
-                            <span className="text-xs text-gray-500">
+                            <span className="text-xs text-gray-500 dark:text-gray-400">
                                 {currentLocation.latitude.toFixed(6)}, {currentLocation.longitude.toFixed(6)}
                                 {listing.locationOverride && (
                                     <span className="ml-1 text-blue-600">(zmieniono)</span>
@@ -194,7 +191,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
 
                     {showLocationEditor && (
                         <div className="space-y-2">
-                            <p className="text-xs text-gray-500 mb-2">
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
                                 Otwórz{' '}
                                 <a
                                     href={`https://www.google.com/maps${data.address ? `/search/${encodeURIComponent(data.address)}` : ''}`}
@@ -206,30 +203,25 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                                 </a>
                                 , kliknij prawym przyciskiem myszy i skopiuj współrzędne:
                             </p>
-                            <div className="flex gap-2">
-                                <input
-                                    type="text"
-                                    placeholder="Latitude (np. 54.3520)"
-                                    value={editLat}
-                                    onChange={(e) => setEditLat(e.target.value)}
-                                    className="flex-1 px-2 py-1 text-xs border border-gray-300 rounded focus:ring-1 focus:ring-blue-500"
-                                />
-                                <input
-                                    type="text"
-                                    placeholder="Longitude (np. 18.6466)"
-                                    value={editLng}
-                                    onChange={(e) => setEditLng(e.target.value)}
-                                    className="flex-1 px-2 py-1 text-xs border border-gray-300 rounded focus:ring-1 focus:ring-blue-500"
-                                />
-                            </div>
+                            <input
+                                type="text"
+                                placeholder="54.3520, 18.6466"
+                                value={editCoords}
+                                onChange={(e) => setEditCoords(e.target.value)}
+                                className="w-full px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded focus:ring-1 focus:ring-blue-500"
+                            />
                             <div className="flex gap-2">
                                 <button
                                     onClick={() => {
-                                        const lat = parseFloat(editLat);
-                                        const lng = parseFloat(editLng);
-                                        if (!isNaN(lat) && !isNaN(lng)) {
-                                            onLocationChange(listing.id, { latitude: lat, longitude: lng });
-                                            setShowLocationEditor(false);
+                                        const parts = editCoords.split(/[,\s]+/).filter(Boolean);
+                                        if (parts.length >= 2) {
+                                            const lat = parseFloat(parts[0]);
+                                            const lng = parseFloat(parts[1]);
+                                            if (!isNaN(lat) && !isNaN(lng)) {
+                                                onLocationChange(listing.id, { latitude: lat, longitude: lng });
+                                                setShowLocationEditor(false);
+                                                setEditCoords('');
+                                            }
                                         }
                                     }}
                                     className="flex-1 px-2 py-1 text-xs text-white bg-blue-600 hover:bg-blue-700 rounded"
@@ -242,7 +234,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                                             onLocationChange(listing.id, undefined);
                                             setShowLocationEditor(false);
                                         }}
-                                        className="px-2 py-1 text-xs text-gray-600 bg-gray-200 hover:bg-gray-300 rounded"
+                                        className="px-2 py-1 text-xs text-gray-600 dark:text-gray-400 bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 rounded"
                                     >
                                         Przywróć oryginał
                                     </button>
@@ -253,9 +245,9 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                 </div>
 
                 {/* Notes section */}
-                <div className="bg-gray-50 rounded-lg p-3 mb-4">
+                <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3 mb-4">
                     <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-medium text-gray-600">📝 Notatki</span>
+                        <span className="text-xs font-medium text-gray-600 dark:text-gray-400">📝 Notatki</span>
                         <button
                             onClick={() => onEditNotes(listing)}
                             className="text-xs text-primary-600 hover:text-primary-700"
@@ -264,7 +256,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                         </button>
                     </div>
                     {listing.notes ? (
-                        <p className="text-sm text-gray-600 line-clamp-2">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
                             {listing.notes}
                         </p>
                     ) : (
@@ -279,14 +271,14 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                 </div>
 
                 {/* Ratings */}
-                <div className="mb-4 p-3 bg-gray-50 rounded-lg">
-                    <label className="block text-xs font-medium text-gray-600 mb-2">
+                <div className="mb-4 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">
                         Oceny (1-10)
                     </label>
                     <div className="space-y-2">
                         {(['ratingLocation', 'ratingLayout', 'ratingVibe'] as const).map((field) => (
                             <div key={field} className="flex items-center gap-2">
-                                <span className="text-xs text-gray-500 w-20">{RATING_LABELS[field]}:</span>
+                                <span className="text-xs text-gray-500 dark:text-gray-400 w-20">{RATING_LABELS[field]}:</span>
                                 <div className="flex gap-1">
                                     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                                         <button
@@ -296,7 +288,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                                             className={`w-6 h-6 text-xs rounded transition-colors ${listing[field] === num
                                                 ? num >= 8 ? 'bg-green-500 text-white' : num >= 5 ? 'bg-yellow-500 text-white' : 'bg-red-500 text-white'
                                                 : listing[field] && listing[field]! >= num
-                                                    ? 'bg-gray-300 text-gray-600'
+                                                    ? 'bg-gray-300 text-gray-600 dark:text-gray-400'
                                                     : 'bg-gray-200 text-gray-400 hover:bg-gray-300'
                                                 }`}
                                         >
@@ -310,7 +302,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                     {/* Average rating */}
                     {(listing.ratingLocation || listing.ratingLayout || listing.ratingVibe) && (
                         <div className="mt-2 pt-2 border-t border-gray-200">
-                            <span className="text-xs text-gray-500">Średnia: </span>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">Średnia: </span>
                             <span className="text-sm font-medium text-gray-700">
                                 {(() => {
                                     const ratings = [
@@ -328,7 +320,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
 
                 {/* Investment cost */}
                 <div className="mb-4">
-                    <label className="block text-xs font-medium text-gray-600 mb-1">
+                    <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
                         Szacowany koszt inwestycji przed wprowadzeniem
                     </label>
                     <div className="flex items-center gap-2">
@@ -344,10 +336,10 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                             placeholder="0"
                             className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                         />
-                        <span className="text-sm text-gray-500">PLN</span>
+                        <span className="text-sm text-gray-500 dark:text-gray-400">PLN</span>
                     </div>
                     {listing.investmentCost && listing.investmentCost > 0 && (
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                             Całkowity koszt: {formatPrice(data.price + listing.investmentCost)}
                             {data.area && (
                                 <span> ({formatPrice(Math.round((data.price + listing.investmentCost) / data.area))}/m²)</span>
@@ -358,7 +350,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
 
                 {/* Negotiation slider */}
                 <div className="mb-4">
-                    <label className="block text-xs font-medium text-gray-600 mb-1">
+                    <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
                         Możliwość negocjacji: {listing.negotiationPercent || 0}%
                     </label>
                     <input
@@ -381,7 +373,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
 
                 {/* Status selector */}
                 <div className="mb-4">
-                    <label className="block text-xs font-medium text-gray-600 mb-1">
+                    <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
                         Status
                     </label>
                     <select
@@ -403,7 +395,7 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                         href={data.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 px-3 py-2 text-sm text-center text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+                        className="flex-1 px-3 py-2 text-sm text-center text-gray-700 bg-gray-100 dark:bg-gray-600 hover:bg-gray-200 rounded-lg transition-colors"
                     >
                         Otwórz ogłoszenie
                     </a>

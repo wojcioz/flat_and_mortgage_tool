@@ -112,15 +112,15 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             {/* Mortgage Name */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
                 <label className="block">
-                    <span className="text-sm font-medium text-gray-700">{LABELS.mortgageName}</span>
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.mortgageName}</span>
                     <input
                         type="text"
                         value={input.name}
                         onChange={(e) => handleInputChange('name', e.target.value)}
                         placeholder="np. Mieszkanie Warszawa"
-                        className={`mt-1 block w-full rounded-lg border ${errors.name ? 'border-red-300' : 'border-gray-300'
+                        className={`mt-1 block w-full rounded-lg border ${errors.name ? 'border-red-300' : 'border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                             } px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500`}
                     />
                     {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
@@ -128,35 +128,35 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
             </div>
 
             {/* Property Section */}
-            <details className="bg-white rounded-xl shadow-sm border border-gray-200" open>
-                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 hover:bg-gray-50 rounded-t-xl">
+            <details className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700" open>
+                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 rounded-t-xl">
                     {SECTIONS.property}
                 </summary>
                 <div className="px-6 pb-6 space-y-4 border-t border-gray-100">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.propertyPrice} (PLN)</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.propertyPrice} (PLN)</span>
                             <input
                                 type="number"
                                 value={input.propertyPrice}
                                 onChange={(e) => handleInputChange('propertyPrice', Number(e.target.value))}
                                 min="0"
                                 step="1000"
-                                className={`mt-1 block w-full rounded-lg border ${errors.propertyPrice ? 'border-red-300' : 'border-gray-300'
+                                className={`mt-1 block w-full rounded-lg border ${errors.propertyPrice ? 'border-red-300' : 'border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                                     } px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500`}
                             />
                             {errors.propertyPrice && <p className="mt-1 text-sm text-red-600">{errors.propertyPrice}</p>}
                         </label>
 
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.ownContribution} (PLN)</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.ownContribution} (PLN)</span>
                             <input
                                 type="number"
                                 value={input.ownContribution}
                                 onChange={(e) => handleInputChange('ownContribution', Number(e.target.value))}
                                 min="0"
                                 step="1000"
-                                className={`mt-1 block w-full rounded-lg border ${errors.ownContribution ? 'border-red-300' : 'border-gray-300'
+                                className={`mt-1 block w-full rounded-lg border ${errors.ownContribution ? 'border-red-300' : 'border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                                     } px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500`}
                             />
                             {errors.ownContribution && <p className="mt-1 text-sm text-red-600">{errors.ownContribution}</p>}
@@ -188,21 +188,21 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
             </details>
 
             {/* Loan Parameters Section */}
-            <details className="bg-white rounded-xl shadow-sm border border-gray-200" open>
-                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 hover:bg-gray-50 rounded-t-xl">
+            <details className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700" open>
+                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 rounded-t-xl">
                     {SECTIONS.loan}
                 </summary>
                 <div className="px-6 pb-6 space-y-4 border-t border-gray-100">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.loanPeriodYears}</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.loanPeriodYears}</span>
                             <input
                                 type="number"
                                 value={input.loanPeriodYears}
                                 onChange={(e) => handleInputChange('loanPeriodYears', Number(e.target.value))}
                                 min={CONSTRAINTS.minLoanPeriodYears}
                                 max={CONSTRAINTS.maxLoanPeriodYears}
-                                className={`mt-1 block w-full rounded-lg border ${errors.loanPeriodYears ? 'border-red-300' : 'border-gray-300'
+                                className={`mt-1 block w-full rounded-lg border ${errors.loanPeriodYears ? 'border-red-300' : 'border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                                     } px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500`}
                             />
                             {errors.loanPeriodYears && <p className="mt-1 text-sm text-red-600">{errors.loanPeriodYears}</p>}
@@ -212,11 +212,11 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                         </label>
 
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.repaymentType}</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.repaymentType}</span>
                             <select
                                 value={input.repaymentType}
                                 onChange={(e) => handleInputChange('repaymentType', e.target.value)}
-                                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
+                                className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
                             >
                                 <option value="annuity">{LABELS.annuity}</option>
                                 <option value="linear">{LABELS.linear}</option>
@@ -227,35 +227,35 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
             </details>
 
             {/* Interest Rate Section */}
-            <details className="bg-white rounded-xl shadow-sm border border-gray-200" open>
-                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 hover:bg-gray-50 rounded-t-xl">
+            <details className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700" open>
+                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 rounded-t-xl">
                     {SECTIONS.interest}
                 </summary>
                 <div className="px-6 pb-6 space-y-4 border-t border-gray-100">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.baseInterestRate} (%)</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.baseInterestRate} (%)</span>
                             <input
                                 type="number"
                                 value={input.baseInterestRate}
                                 onChange={(e) => handleInputChange('baseInterestRate', Number(e.target.value))}
                                 min="0"
                                 step="0.01"
-                                className={`mt-1 block w-full rounded-lg border ${errors.baseInterestRate ? 'border-red-300' : 'border-gray-300'
+                                className={`mt-1 block w-full rounded-lg border ${errors.baseInterestRate ? 'border-red-300' : 'border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                                     } px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500`}
                             />
                             {errors.baseInterestRate && <p className="mt-1 text-sm text-red-600">{errors.baseInterestRate}</p>}
                         </label>
 
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.bankMargin} (%)</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.bankMargin} (%)</span>
                             <input
                                 type="number"
                                 value={input.bankMargin}
                                 onChange={(e) => handleInputChange('bankMargin', Number(e.target.value))}
                                 min="0"
                                 step="0.01"
-                                className={`mt-1 block w-full rounded-lg border ${errors.bankMargin ? 'border-red-300' : 'border-gray-300'
+                                className={`mt-1 block w-full rounded-lg border ${errors.bankMargin ? 'border-red-300' : 'border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                                     } px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500`}
                             />
                             {errors.bankMargin && <p className="mt-1 text-sm text-red-600">{errors.bankMargin}</p>}
@@ -271,21 +271,21 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
             </details>
 
             {/* Fees Section */}
-            <details className="bg-white rounded-xl shadow-sm border border-gray-200">
-                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 hover:bg-gray-50 rounded-t-xl">
+            <details className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 rounded-t-xl">
                     {SECTIONS.fees}
                 </summary>
                 <div className="px-6 pb-6 space-y-4 border-t border-gray-100">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.bankCommissionPercent}</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.bankCommissionPercent}</span>
                             <input
                                 type="number"
                                 value={input.bankCommissionPercent}
                                 onChange={(e) => handleInputChange('bankCommissionPercent', Number(e.target.value))}
                                 min="0"
                                 step="0.1"
-                                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
+                                className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
                             />
                             <p className="mt-1 text-xs text-gray-500">
                                 {LABELS.bankCommissionAmount}: {formatCurrency(bankCommissionAmount)}
@@ -293,38 +293,38 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                         </label>
 
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.propertyValuationCost} (PLN)</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.propertyValuationCost} (PLN)</span>
                             <input
                                 type="number"
                                 value={input.propertyValuationCost}
                                 onChange={(e) => handleInputChange('propertyValuationCost', Number(e.target.value))}
                                 min="0"
                                 step="100"
-                                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
+                                className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
                             />
                         </label>
 
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.notaryCost} (PLN)</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.notaryCost} (PLN)</span>
                             <input
                                 type="number"
                                 value={input.notaryCost}
                                 onChange={(e) => handleInputChange('notaryCost', Number(e.target.value))}
                                 min="0"
                                 step="100"
-                                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
+                                className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
                             />
                         </label>
 
                         <label className="block">
-                            <span className="text-sm font-medium text-gray-700">{LABELS.courtFees} (PLN)</span>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.courtFees} (PLN)</span>
                             <input
                                 type="number"
                                 value={input.courtFees}
                                 onChange={(e) => handleInputChange('courtFees', Number(e.target.value))}
                                 min="0"
                                 step="50"
-                                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
+                                className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-4 py-2.5 focus:border-primary-500 focus:ring-primary-500"
                             />
                         </label>
                     </div>
@@ -332,8 +332,8 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
             </details>
 
             {/* Insurance Section */}
-            <details className="bg-white rounded-xl shadow-sm border border-gray-200">
-                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 hover:bg-gray-50 rounded-t-xl">
+            <details className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                <summary className="px-6 py-4 cursor-pointer font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 rounded-t-xl">
                     {SECTIONS.insurance}
                 </summary>
                 <div className="px-6 pb-6 space-y-6 border-t border-gray-100 pt-4">
@@ -344,9 +344,9 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                 type="checkbox"
                                 checked={input.lowDownPaymentInsurance.enabled}
                                 onChange={(e) => handleInsuranceChange('lowDownPaymentInsurance', 'enabled', e.target.checked)}
-                                className="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-primary-600 focus:ring-primary-500"
                             />
-                            <span className="font-medium text-gray-900">{LABELS.lowDownPaymentInsurance}</span>
+                            <span className="font-medium text-gray-900 dark:text-white">{LABELS.lowDownPaymentInsurance}</span>
                         </label>
                         {input.lowDownPaymentInsurance.enabled && (
                             <div className="grid grid-cols-2 gap-4 mt-4">
@@ -358,7 +358,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                         onChange={(e) => handleInsuranceChange('lowDownPaymentInsurance', 'ratePercent', Number(e.target.value))}
                                         min="0"
                                         step="0.1"
-                                        className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                                        className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm"
                                     />
                                 </label>
                                 <label className="block">
@@ -368,7 +368,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                         value={input.lowDownPaymentInsurance.durationMonths}
                                         onChange={(e) => handleInsuranceChange('lowDownPaymentInsurance', 'durationMonths', Number(e.target.value))}
                                         min="1"
-                                        className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                                        className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm"
                                     />
                                 </label>
                             </div>
@@ -382,9 +382,9 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                 type="checkbox"
                                 checked={input.bridgeInsurance.enabled}
                                 onChange={(e) => handleInsuranceChange('bridgeInsurance', 'enabled', e.target.checked)}
-                                className="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-primary-600 focus:ring-primary-500"
                             />
-                            <span className="font-medium text-gray-900">{LABELS.bridgeInsurance}</span>
+                            <span className="font-medium text-gray-900 dark:text-white">{LABELS.bridgeInsurance}</span>
                         </label>
                         {input.bridgeInsurance.enabled && (
                             <div className="grid grid-cols-2 gap-4 mt-4">
@@ -396,7 +396,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                         onChange={(e) => handleInsuranceChange('bridgeInsurance', 'ratePercent', Number(e.target.value))}
                                         min="0"
                                         step="0.01"
-                                        className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                                        className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm"
                                     />
                                 </label>
                                 <label className="block">
@@ -406,7 +406,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                         value={input.bridgeInsurance.durationMonths}
                                         onChange={(e) => handleInsuranceChange('bridgeInsurance', 'durationMonths', Number(e.target.value))}
                                         min="1"
-                                        className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                                        className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm"
                                     />
                                 </label>
                             </div>
@@ -420,9 +420,9 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                 type="checkbox"
                                 checked={input.lifeInsurance.enabled}
                                 onChange={(e) => handleInsuranceChange('lifeInsurance', 'enabled', e.target.checked)}
-                                className="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-primary-600 focus:ring-primary-500"
                             />
-                            <span className="font-medium text-gray-900">{LABELS.lifeInsurance}</span>
+                            <span className="font-medium text-gray-900 dark:text-white">{LABELS.lifeInsurance}</span>
                         </label>
                         {input.lifeInsurance.enabled && (
                             <div className="mt-4">
@@ -434,7 +434,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                         onChange={(e) => handleInsuranceChange('lifeInsurance', 'monthlyCost', Number(e.target.value))}
                                         min="0"
                                         step="10"
-                                        className="mt-1 block w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                                        className="mt-1 block w-full max-w-xs rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm"
                                     />
                                 </label>
                             </div>
@@ -448,9 +448,9 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                 type="checkbox"
                                 checked={input.propertyInsurance.enabled}
                                 onChange={(e) => handleInsuranceChange('propertyInsurance', 'enabled', e.target.checked)}
-                                className="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-primary-600 focus:ring-primary-500"
                             />
-                            <span className="font-medium text-gray-900">{LABELS.propertyInsurance}</span>
+                            <span className="font-medium text-gray-900 dark:text-white">{LABELS.propertyInsurance}</span>
                         </label>
                         {input.propertyInsurance.enabled && (
                             <div className="mt-4">
@@ -462,7 +462,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                         onChange={(e) => handleInsuranceChange('propertyInsurance', 'annualCost', Number(e.target.value))}
                                         min="0"
                                         step="50"
-                                        className="mt-1 block w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                                        className="mt-1 block w-full max-w-xs rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm"
                                     />
                                 </label>
                             </div>
@@ -492,9 +492,9 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                 type="checkbox"
                                 checked={input.overpayment.enabled}
                                 onChange={(e) => handleOverpaymentChange('enabled', e.target.checked)}
-                                className="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-primary-600 focus:ring-primary-500"
                             />
-                            <span className="font-medium text-gray-900">{LABELS.overpaymentEnabled}</span>
+                            <span className="font-medium text-gray-900 dark:text-white">{LABELS.overpaymentEnabled}</span>
                         </label>
                         {input.overpayment.enabled && (
                             <div className="mt-4 space-y-4">
@@ -504,7 +504,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                     <select
                                         value={input.overpayment.strategy}
                                         onChange={(e) => handleOverpaymentChange('strategy', e.target.value as OverpaymentStrategy)}
-                                        className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                                        className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm"
                                     >
                                         <option value="reduce_period">{LABELS.reducePeriod}</option>
                                         <option value="reduce_installment">{LABELS.reduceInstallment}</option>
@@ -525,14 +525,14 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                         onChange={(e) => handleOverpaymentChange('monthlyOverpayment', Number(e.target.value))}
                                         min="0"
                                         step="100"
-                                        className="mt-1 block w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                                        className="mt-1 block w-full max-w-xs rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm"
                                     />
                                 </label>
 
                                 {/* One-time Overpayments */}
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-sm font-medium text-gray-700">{LABELS.oneTimeOverpayments}</span>
+                                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{LABELS.oneTimeOverpayments}</span>
                                         <button
                                             type="button"
                                             onClick={addOneTimeOverpayment}
@@ -553,7 +553,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                                             onChange={(e) => updateOneTimeOverpayment(index, 'month', Number(e.target.value))}
                                                             min="1"
                                                             max={input.loanPeriodYears * 12}
-                                                            className="mt-1 block w-full rounded border border-gray-300 px-2 py-1 text-sm"
+                                                            className="mt-1 block w-full rounded border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-2 py-1 text-sm"
                                                         />
                                                     </label>
                                                     <label className="flex-1">
@@ -564,7 +564,7 @@ export function MortgageForm({ onCalculate, initialInput }: MortgageFormProps) {
                                                             onChange={(e) => updateOneTimeOverpayment(index, 'amount', Number(e.target.value))}
                                                             min="0"
                                                             step="1000"
-                                                            className="mt-1 block w-full rounded border border-gray-300 px-2 py-1 text-sm"
+                                                            className="mt-1 block w-full rounded border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-2 py-1 text-sm"
                                                         />
                                                     </label>
                                                     <button

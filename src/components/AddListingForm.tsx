@@ -53,15 +53,15 @@ export function AddListingForm({ onAdd, onCancel }: AddListingFormProps) {
     };
 
     return (
-        <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
                 Dodaj nowe mieszkanie
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
                 {/* URL input */}
                 <div>
-                    <label htmlFor="listing-url" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="listing-url" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                         Link do ogłoszenia
                     </label>
                     <div className="flex gap-2">
@@ -75,7 +75,7 @@ export function AddListingForm({ onAdd, onCancel }: AddListingFormProps) {
                                 setError(null);
                             }}
                             placeholder="https://www.otodom.pl/pl/oferta/..."
-                            className="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                            className="flex-1 px-4 py-2.5 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                             disabled={isLoading}
                         />
                         <button

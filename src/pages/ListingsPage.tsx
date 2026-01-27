@@ -4,7 +4,8 @@ import { ListingCard } from '../components/ListingCard';
 import { ListingsMap } from '../components/ListingsMap';
 import { AddListingForm } from '../components/AddListingForm';
 import { ListingNotesModal } from '../components/ListingNotesModal';
-import type { SavedListing, ListingStatus } from '../types/listings';
+import { ScheduleViewingModal } from '../components/ScheduleViewingModal';
+import type { SavedListing, ListingStatus, ViewingDetails } from '../types/listings';
 import type { ScrapedListingData } from '../scrapers/types';
 import { LISTING_STATUS_LABELS } from '../types/listings';
 import {
@@ -23,6 +24,7 @@ export function ListingsPage() {
     const [loading, setLoading] = useState(true);
     const [showAddForm, setShowAddForm] = useState(false);
     const [editingNotes, setEditingNotes] = useState<SavedListing | null>(null);
+    const [schedulingViewing, setSchedulingViewing] = useState<SavedListing | null>(null);
     const [filterStatus, setFilterStatus] = useState<ListingStatus | 'all'>('all');
     const [sortBy, setSortBy] = useState<'date' | 'price'>('date');
     const [viewMode, setViewMode] = useState<ViewMode>('list');
@@ -90,6 +92,12 @@ export function ListingsPage() {
         await updateListing(id, { notes });
         await loadListings();
         setEditingNotes(null);
+    };
+
+    const handleScheduleViewing = async (id: string, details: ViewingDetails) => {
+        await updateListing(id, { viewingDetails: details, status: 'scheduled' });
+        await loadListings();
+        setSchedulingViewing(null);
     };
 
     const handleCalculate = (listing: SavedListing) => {
@@ -249,6 +257,7 @@ export function ListingsPage() {
                             onDelete={handleDelete}
                             onCalculate={handleCalculate}
                             onEditNotes={setEditingNotes}
+                            onScheduleViewing={setSchedulingViewing}
                         />
                     ))}
                 </div>
@@ -295,6 +304,16 @@ export function ListingsPage() {
                     listing={editingNotes}
                     onSave={handleSaveNotes}
                     onClose={() => setEditingNotes(null)}
+                />
+            )}
+
+            {/* Schedule viewing modal */}
+            {schedulingViewing && (
+                <ScheduleViewingModal
+                    listing={schedulingViewing}
+                    isOpen={true}
+                    onSave={handleScheduleViewing}
+                    onClose={() => setSchedulingViewing(null)}
                 />
             )}
         </div>

@@ -3,7 +3,16 @@ import type { ScrapedListingData } from '../scrapers/types';
 /**
  * Status of a saved listing
  */
-export type ListingStatus = 'new' | 'interested' | 'visited' | 'offer_made' | 'rejected' | 'archived';
+export type ListingStatus = 'new' | 'interested' | 'scheduled' | 'visited' | 'offer_made' | 'rejected' | 'archived';
+
+/**
+ * Details for a scheduled viewing
+ */
+export interface ViewingDetails {
+    dateTime: string; // ISO datetime string
+    agentName?: string;
+    agentPhone?: string;
+}
 
 /**
  * A saved property listing with user notes
@@ -28,6 +37,8 @@ export interface SavedListing {
         latitude: number;
         longitude: number;
     };
+    // Viewing appointment details (for scheduled status)
+    viewingDetails?: ViewingDetails;
     // Timestamps
     createdAt: string;
     updatedAt: string;
@@ -55,6 +66,7 @@ export const PRICE_PER_M2_THRESHOLD = 12300;
 export const LISTING_STATUS_LABELS: Record<ListingStatus, string> = {
     new: 'Nowe',
     interested: 'Zainteresowany',
+    scheduled: 'Umówione',
     visited: 'Odwiedzone',
     offer_made: 'Oferta złożona',
     rejected: 'Odrzucone',
@@ -67,6 +79,7 @@ export const LISTING_STATUS_LABELS: Record<ListingStatus, string> = {
 export const LISTING_STATUS_COLORS: Record<ListingStatus, string> = {
     new: 'bg-blue-100 text-blue-800',
     interested: 'bg-green-100 text-green-800',
+    scheduled: 'bg-orange-100 text-orange-800',
     visited: 'bg-purple-100 text-purple-800',
     offer_made: 'bg-yellow-100 text-yellow-800',
     rejected: 'bg-red-100 text-red-800',

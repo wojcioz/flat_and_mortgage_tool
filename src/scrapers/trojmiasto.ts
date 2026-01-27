@@ -100,29 +100,54 @@ function parseTrojmiastoListing(html: string, url: string): ScrapedListingData |
         let floor: string | undefined;
         let buildYear: number | undefined;
 
-        // Extract title from <h1> or og:title
-        const titleMatch = html.match(/<h1[^>]*class="[^"]*ogl__title[^"]*"[^>]*>([^<]+)<\/h1>/i) ||
-            html.match(/<h1[^>]*>([^<]+)<\/h1>/i) ||
-            html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i);
-        if (titleMatch) {
-            title = titleMatch[1].trim();
+        // Try to extract from JSON-LD first (most reliable)
+        const jsonLdMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([^<]*"@type"\s*:\s*"Product"[^<]*)<\/script>/i);
+        if (jsonLdMatch) {
+            try {
+                const jsonLd = JSON.parse(jsonLdMatch[1]);
+                if (jsonLd.offers?.price) {
+                    price = parseInt(String(jsonLd.offers.price).replace(/[^\d]/g, ''));
+                }
+                if (jsonLd.name) {
+                    title = jsonLd.name;
+                }
+            } catch (e) {
+                // JSON parse failed, continue with HTML parsing
+            }
         }
 
-        // Extract price - trojmiasto.pl typically has price in a specific element
-        const pricePatterns = [
-            /<span[^>]*class="[^"]*ogl__price[^"]*"[^>]*>([^<]+)<\/span>/i,
-            /<div[^>]*class="[^"]*price[^"]*"[^>]*>([^<]+)<\/div>/i,
-            /<strong[^>]*class="[^"]*price[^"]*"[^>]*>([^<]+)<\/strong>/i,
-            /class="[^"]*cena[^"]*"[^>]*>([^<]*\d[\d\s]*zł)/i,
-            /"price"[:\s]*"?(\d[\d\s]*)"?/i,
-            /(\d{3}[\s\d]*\d{3})\s*zł/i,
-        ];
+        // Extract title from <h1> or og:title if not found in JSON-LD
+        if (!title) {
+            const titleMatch = html.match(/<h1[^>]*class="[^"]*ogl__title[^"]*"[^>]*>([^<]+)<\/h1>/i) ||
+                html.match(/<h1[^>]*>([^<]+)<\/h1>/i) ||
+                html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i);
+            if (titleMatch) {
+                title = titleMatch[1].trim();
+            }
+        }
 
-        for (const pattern of pricePatterns) {
-            const match = html.match(pattern);
-            if (match) {
-                price = parsePrice(match[1]);
-                if (price && price > 50000) break;
+        // Extract price from HTML if not found in JSON-LD
+        if (!price || price < 50000) {
+            // Best pattern: <span class="currency">939 000 zł</span>
+            const currencyMatch = html.match(/<span[^>]*class="currency"[^>]*>([^<]+)<\/span>/i);
+            if (currencyMatch) {
+                price = parsePrice(currencyMatch[1]);
+            }
+        }
+
+        // Fallback: xogField--cena
+        if (!price || price < 50000) {
+            const xogFieldMatch = html.match(/class="xogField xogField--cena"[^>]*>[\s\S]*?<span>([^<]+)<\/span>/i);
+            if (xogFieldMatch) {
+                price = parsePrice(xogFieldMatch[1]);
+            }
+        }
+
+        // Last resort: any price-like pattern
+        if (!price || price < 50000) {
+            const genericMatch = html.match(/(\d{3}[\s\u00a0]*\d{3})\s*zł/i);
+            if (genericMatch) {
+                price = parsePrice(genericMatch[1]);
             }
         }
 

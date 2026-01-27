@@ -37,11 +37,20 @@ db.exec(`
         rating_vibe INTEGER,
         investment_cost REAL,
         location_override TEXT,
+        viewing_details TEXT,
         linked_mortgage_id TEXT,
         created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL
     )
 `);
+
+// Add viewing_details column if it doesn't exist (migration for existing DBs)
+try {
+    db.exec(`ALTER TABLE listings ADD COLUMN viewing_details TEXT`);
+    console.log('Added viewing_details column');
+} catch (e) {
+    // Column already exists, ignore
+};
 
 // Create index on status for filtering
 db.exec(`
@@ -110,6 +119,7 @@ function rowToListing(row) {
         ratingVibe: row.rating_vibe,
         investmentCost: row.investment_cost,
         locationOverride: row.location_override ? JSON.parse(row.location_override) : undefined,
+        viewingDetails: row.viewing_details ? JSON.parse(row.viewing_details) : undefined,
         linkedMortgageId: row.linked_mortgage_id,
         createdAt: row.created_at,
         updatedAt: row.updated_at,
@@ -247,6 +257,10 @@ app.put('/api/listings/:id', (req, res) => {
         if (updates.locationOverride !== undefined) {
             fields.push('location_override = ?');
             values.push(updates.locationOverride ? JSON.stringify(updates.locationOverride) : null);
+        }
+        if (updates.viewingDetails !== undefined) {
+            fields.push('viewing_details = ?');
+            values.push(updates.viewingDetails ? JSON.stringify(updates.viewingDetails) : null);
         }
         if (updates.linkedMortgageId !== undefined) {
             fields.push('linked_mortgage_id = ?');

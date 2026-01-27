@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { SavedListing, ListingStatus } from '../types/listings';
 import { LISTING_STATUS_LABELS, LISTING_STATUS_COLORS, PRICE_PER_M2_THRESHOLD, RATING_LABELS } from '../types/listings';
+import { downloadCalendarEvent } from '../utils/calendar';
 
 interface ListingCardProps {
     listing: SavedListing;
@@ -13,9 +14,10 @@ interface ListingCardProps {
     onDelete: (id: string) => void;
     onCalculate: (listing: SavedListing) => void;
     onEditNotes: (listing: SavedListing) => void;
+    onScheduleViewing: (listing: SavedListing) => void;
 }
 
-export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRatingChange, onInvestmentCostChange, onLocationChange, onDelete, onCalculate, onEditNotes }: ListingCardProps) {
+export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRatingChange, onInvestmentCostChange, onLocationChange, onDelete, onCalculate, onEditNotes, onScheduleViewing }: ListingCardProps) {
     const { data } = listing;
     const [showLocationEditor, setShowLocationEditor] = useState(false);
     const [editCoords, setEditCoords] = useState<string>('');
@@ -38,6 +40,17 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
             day: '2-digit',
             month: '2-digit',
             year: 'numeric',
+        });
+    };
+
+    const formatDateTime = (dateStr: string) => {
+        return new Date(dateStr).toLocaleDateString('pl-PL', {
+            weekday: 'long',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
         });
     };
 
@@ -86,6 +99,67 @@ export function ListingCard({ listing, onStatusChange, onNegotiationChange, onRa
                         {LISTING_STATUS_LABELS[listing.status]}
                     </span>
                 </div>
+
+                {/* Viewing Details - shown whenever viewingDetails exists */}
+                {listing.viewingDetails && (
+                    <div className="mb-4 p-3 bg-orange-50 dark:bg-orange-900/30 rounded-lg border border-orange-200 dark:border-orange-800">
+                        <div className="flex items-start justify-between gap-2">
+                            <div className="flex-1">
+                                <div className="flex items-center gap-2 text-orange-800 dark:text-orange-200 font-medium">
+                                    <span>📅</span>
+                                    <span className="capitalize">{formatDateTime(listing.viewingDetails.dateTime)}</span>
+                                    {listing.status !== 'scheduled' && (
+                                        <span className="text-xs text-orange-500 dark:text-orange-400">(umówione)</span>
+                                    )}
+                                </div>
+                                {(listing.viewingDetails.agentName || listing.viewingDetails.agentPhone) && (
+                                    <div className="mt-2 text-sm text-orange-700 dark:text-orange-300">
+                                        {listing.viewingDetails.agentName && (
+                                            <span className="mr-3">👤 {listing.viewingDetails.agentName}</span>
+                                        )}
+                                        {listing.viewingDetails.agentPhone && (
+                                            <a
+                                                href={`tel:${listing.viewingDetails.agentPhone}`}
+                                                className="hover:underline"
+                                            >
+                                                📞 {listing.viewingDetails.agentPhone}
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                            <div className="flex gap-1">
+                                <button
+                                    onClick={() => onScheduleViewing(listing)}
+                                    className="p-1.5 text-orange-600 hover:bg-orange-100 dark:hover:bg-orange-800/50 rounded transition-colors"
+                                    title="Edytuj termin"
+                                >
+                                    ✏️
+                                </button>
+                                <button
+                                    onClick={() => downloadCalendarEvent(listing)}
+                                    className="p-1.5 text-orange-600 hover:bg-orange-100 dark:hover:bg-orange-800/50 rounded transition-colors"
+                                    title="Dodaj do kalendarza"
+                                >
+                                    📥
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* Show prompt to schedule when status is scheduled but no details */}
+                {listing.status === 'scheduled' && !listing.viewingDetails && (
+                    <div className="mb-4 p-3 bg-orange-50 dark:bg-orange-900/30 rounded-lg border border-orange-200 dark:border-orange-800">
+                        <button
+                            onClick={() => onScheduleViewing(listing)}
+                            className="w-full text-sm text-orange-700 dark:text-orange-300 hover:text-orange-800 dark:hover:text-orange-200 flex items-center justify-center gap-2"
+                        >
+                            <span>📅</span>
+                            <span>Kliknij, aby ustawić termin oglądania</span>
+                        </button>
+                    </div>
+                )}
 
                 {/* Price */}
                 <div className="mb-4">
